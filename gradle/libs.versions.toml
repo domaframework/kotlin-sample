@@ -1,5 +1,5 @@
 [versions]
-doma = "3.16.0"
+doma = "3.16.1"
 kotlin = "2.5.0"
 junit = "5.14.5"
 spotless = "8.12.0"
