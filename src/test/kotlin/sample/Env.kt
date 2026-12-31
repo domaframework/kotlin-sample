@@ -19,34 +19,34 @@ internal class Env :
     private val config = DbConfig.create()
     private val scriptDao: ScriptDao = ScriptDaoImpl(config)
 
-    override fun beforeTestExecution(context: ExtensionContext?) {
+    override fun beforeTestExecution(context: ExtensionContext) {
         config.transactionManager.required {
             scriptDao.create()
         }
     }
 
-    override fun afterTestExecution(context: ExtensionContext?) {
+    override fun afterTestExecution(context: ExtensionContext) {
         config.transactionManager.required {
             scriptDao.drop()
         }
     }
 
-    override fun beforeAll(context: ExtensionContext?) {
+    override fun beforeAll(context: ExtensionContext) {
         config.localTransaction.begin()
     }
 
-    override fun afterAll(context: ExtensionContext?) {
+    override fun afterAll(context: ExtensionContext) {
         config.localTransaction.rollback()
     }
 
     override fun supportsParameter(
-        parameterContext: ParameterContext?,
-        extensionContext: ExtensionContext?,
-    ): Boolean = parameterContext!!.parameter.type === DbConfig::class.java
+        parameterContext: ParameterContext,
+        extensionContext: ExtensionContext,
+    ): Boolean = parameterContext.parameter.type === DbConfig::class.java
 
     override fun resolveParameter(
-        parameterContext: ParameterContext?,
-        extensionContext: ExtensionContext?,
+        parameterContext: ParameterContext,
+        extensionContext: ExtensionContext,
     ): Any? {
         return config
     }
